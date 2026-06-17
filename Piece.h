@@ -28,6 +28,12 @@ public:
         }
     }
 
+    void move(const int _row, const int _col) {
+        assertIndices(_row, _col);
+        row = _row;
+        col = _col;
+    }
+
 protected:
     int row, col;
 };
