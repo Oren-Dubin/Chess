@@ -2,6 +2,7 @@
 #define CHESS_PIECE_H
 #include <memory>
 #include <array>
+#include <stdexcept>
 
 
 class Piece {
@@ -12,11 +13,19 @@ public:
     bool _isEmpty;
     bool isWhite;
 
-    virtual bool canMoveTo(int a, int b, std::array<std::array<std::unique_ptr<Piece>, 8>, 8>& board) = 0;
-    virtual void move(int a, int b, std::array<std::array<std::unique_ptr<Piece>, 8>, 8>& board) = 0;
+    virtual bool canMoveTo(int _row, int _col, std::array<std::array<std::unique_ptr<Piece>, 8>, 8>& board) = 0;
 
     bool isEmpty() const {
         return _isEmpty;
+    }
+
+    void assertIndices(int _row, int _col) const {
+        if (_row < 0 || _row > 7 || _col < 0 || _col > 7) {
+            throw std::out_of_range("Row and column indices must be between 0 and 7.");
+        }
+        if (_row == row && _col == col) {
+            throw std::invalid_argument("Cannot move to the same square.");
+        }
     }
 
 protected:
