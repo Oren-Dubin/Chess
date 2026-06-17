@@ -8,7 +8,7 @@
 class Piece {
 public:
     virtual ~Piece() = default;
-    Piece(const int row, const int col, const bool isWhite=true, const bool isEmpty=false) : _isEmpty(isEmpty), isWhite(isWhite), row(row), col(col) {}
+    Piece(const int row, const int col, const bool isWhite=true, const bool isEmpty=false) : _isEmpty(isEmpty), isWhite(isWhite), hasMoved(false), row(row), col(col) {}
 
     bool _isEmpty;
     bool isWhite;
@@ -28,20 +28,28 @@ public:
         }
     }
 
-    void move(const int _row, const int _col) {
+    void forceMove(const int _row, const int _col) {
         assertIndices(_row, _col);
         row = _row;
         col = _col;
+        hasMoved = true;
     }
+
 
     char symbol() const {
         char rep = representation();
         return isWhite ? rep : std::tolower(rep);
     }
+    bool getHasMoved() const {
+        return hasMoved;
+    }
 
 protected:
     int row, col;
     virtual char representation() const = 0;
+
+private:
+    bool hasMoved;
 };
 
 

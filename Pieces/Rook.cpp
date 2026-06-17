@@ -27,7 +27,7 @@ bool Rook::canMoveTo(int _row, int _col, std::array<std::array<std::unique_ptr<P
     int end = std::max(_row, row);
 
     for (int i = start + 1; i < end; i++) {
-        if (!board[row][i]->isEmpty()) return false;
+        if (!board[col][i]->isEmpty()) return false;
     }
     return true;
 

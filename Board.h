@@ -11,6 +11,7 @@
 #include "Pieces/King.h"
 #include <array>
 #include <memory>
+#include <iostream>
 
 class Board {
 public:
@@ -20,7 +21,11 @@ public:
     std::array<std::array<std::unique_ptr<Piece>, 8>, 8> board;
 
     void move(int fromRow, int fromCol, int toRow, int toCol);
+    void printBoard() const;
 
+    void castle(bool isWhite, bool isKingSide);
+
+    bool canBeCapturedBy(int row, int col, bool whiteCaptures);
 };
 
 
