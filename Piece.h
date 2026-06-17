@@ -34,8 +34,14 @@ public:
         col = _col;
     }
 
+    char symbol() const {
+        char rep = representation();
+        return isWhite ? rep : std::tolower(rep);
+    }
+
 protected:
     int row, col;
+    virtual char representation() const = 0;
 };
 
 

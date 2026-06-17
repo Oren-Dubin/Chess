@@ -11,6 +11,11 @@ public:
     bool canMoveTo(int a, int b, std::array<std::array<std::unique_ptr<Piece>, 8>, 8> &board) override{
         throw std::logic_error("canMoveTo on Empty.");
     }
+
+protected:
+    char representation() const override {
+        return '.';
+    }
 };
 
 
