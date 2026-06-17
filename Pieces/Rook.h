@@ -8,7 +8,7 @@
 #include "../Piece.h"
 
 
-class Rook : public Piece {
+class Rook : virtual public Piece {
     public:
     Rook(int row, int col, bool isWhite) : Piece(row, col, isWhite) {}
     bool canMoveTo(int _row, int _col, std::array<std::array<std::unique_ptr<Piece>, 8>, 8> &board) override;
